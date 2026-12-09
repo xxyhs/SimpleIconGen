@@ -12,7 +12,7 @@ Generate app icons for developers who aren't familiar with image editing
 
 ## Run
 
-Open `index.html` in a modern browser. No build step or dependencies are required. 
+Open `index.html` in a modern browser. No build step or dependencies are required. or access https://xxyhs.github.io/SimpleIconGen/ directly
 
 ## Using the editor
 
