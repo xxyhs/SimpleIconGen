@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6fa">
+    <link rel="icon" type="image/png" href="icon.png" />
+    <title>Simple Icon Gen</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <span class="brand" aria-label="Simple Icon Gen">
+          <img src="icon.png" class="brand-mark" aria-hidden="true" />
+          <span>ICON<span class="brand-light">GEN</span></span>
+        </span>
+        <span class="topbar-note">A simple icon maker for developers</span>
+      </header>
+
+      <section class="workspace" aria-label="Icon editor">
+        <aside class="panel controls">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">CUSTOMIZE</p>
+              <h1>Your icon</h1>
+            </div>
+            <span class="size-badge">512 × 512</span>
+          </div>
+
+          <section class="control-section">
+            <h2><span class="step">01</span> Background</h2>
+            <label class="field-label" for="background-mode">Style</label>
+            <select id="background-mode">
+              <option value="solid">Solid color</option>
+              <option value="conic">Conical gradient</option>
+            </select>
+
+            <div class="color-grid">
+              <label class="color-field">
+                <span>Background</span>
+                <input id="background-color" type="color" value="#6757e8">
+              </label>
+              <label class="color-field gradient-field">
+                <span>Middle color</span>
+                <input id="middle-color" type="color" value="#ee6aa7">
+              </label>
+              <label class="color-field gradient-field">
+                <span>End color</span>
+                <input id="end-color" type="color" value="#ffbd6b">
+              </label>
+            </div>
+            <p class="hint gradient-field">The gradient flows from the background color through the middle color to the end color.</p>
+          </section>
+
+          <section class="control-section">
+            <h2><span class="step">02</span> Main content</h2>
+            <div class="segmented" role="tablist" aria-label="Content type">
+              <button class="segment active" id="text-tab" type="button" role="tab" aria-selected="true">Text</button>
+              <button class="segment" id="svg-tab" type="button" role="tab" aria-selected="false">SVG path</button>
+            </div>
+            <div id="text-controls" class="content-controls">
+              <label class="field-label" for="icon-text">Your text</label>
+              <input id="icon-text" type="text" maxlength="24" value="Aa" placeholder="Type something">
+            </div>
+            <div id="svg-controls" class="content-controls" hidden>
+              <label class="field-label" for="svg-file">Import an SVG file</label>
+              <input id="svg-file" type="file" accept=".svg,image/svg+xml">
+              <p class="hint">SVG path elements are filled with your foreground color.</p>
+              <p class="file-status" id="file-status" aria-live="polite">No SVG loaded</p>
+            </div>
+            <label class="color-field foreground-field">
+              <span>Foreground</span>
+              <input id="foreground-color" type="color" value="#ffffff">
+            </label>
+          </section>
+
+          <section class="control-section transform-section">
+            <h2><span class="step">03</span> Transform</h2>
+            <div class="transform-control">
+              <label class="range-label" for="zoom">Zoom</label>
+              <div class="range-input-row">
+                <input id="zoom" type="range" min="50" max="200" step="1" value="100">
+                <label class="number-control">
+                  <input id="zoom-number" type="number" min="50" max="200" step="1" value="100" aria-label="Zoom percent">
+                  <span>%</span>
+                </label>
+              </div>
+            </div>
+            <div class="transform-control rotation-control">
+              <label class="range-label" for="rotation">Rotate</label>
+              <div class="range-input-row">
+                <input id="rotation" type="range" min="-180" max="180" step="1" value="0">
+                <label class="number-control">
+                  <input id="rotation-number" type="number" min="-180" max="180" step="1" value="0" aria-label="Rotation degrees">
+                  <span>°</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <button class="download-button" id="download" type="button">
+            <span aria-hidden="true">↓</span> Download PNG
+          </button>
+          <p class="export-status" id="export-status" aria-live="polite"></p>
+        </aside>
+
+        <section class="preview-area" aria-label="Icon preview">
+          <div class="preview-heading">
+            <div>
+              <p class="eyebrow">LIVE PREVIEW</p>
+              <h2>Make it yours.</h2>
+            </div>
+            <span class="preview-size">512 × 512 px</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="icon-canvas" width="512" height="512" aria-label="Your icon preview"></canvas>
+          </div>
+          <p class="preview-caption">Your icon is centered automatically. Download it as a 512 × 512 PNG.</p>
+        </section>
+      </section>
+      <footer>Made for quick, simple icons.</footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
