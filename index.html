@@ -99,9 +99,15 @@
             </div>
           </section>
 
-          <button class="download-button" id="download" type="button">
-            <span aria-hidden="true">↓</span> Download PNG
-          </button>
+          <div class="download-action">
+            <button class="download-button" id="download" type="button">
+              <span aria-hidden="true">↓</span> Download
+            </button>
+            <select id="format-selector" class="download-format">
+              <option value="png">PNG</option>
+              <option value="ico">ICO</option>
+            </select>
+          </div>
           <p class="export-status" id="export-status" aria-live="polite"></p>
         </aside>
 
@@ -116,7 +122,7 @@
           <div class="canvas-wrap">
             <canvas id="icon-canvas" width="512" height="512" aria-label="Your icon preview"></canvas>
           </div>
-          <p class="preview-caption">Your icon is centered automatically. Download it as a 512 × 512 PNG.</p>
+          <p class="preview-caption">Your icon is centered automatically. </p>
         </section>
       </section>
       <footer>Made for quick, simple icons.</footer>

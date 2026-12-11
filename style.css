@@ -335,14 +335,35 @@ button:focus-visible {
   margin-top: 16px;
 }
 
-.download-button {
+.download-action {
   display: flex;
-  width: 100%;
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
+
+.download-action {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.download-format {
+  width: 92px;
+  font-size: 12px;
+  min-height: 44px;
+}
+
+.download-button {
+  flex: 1;
+  display: flex;
   min-height: 44px;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  margin-top: 25px;
   border: 0;
   border-radius: 9px;
   background: #6656e8;
@@ -355,7 +376,7 @@ button:focus-visible {
 }
 
 .download-button:hover {
-  transform: translateY(-1px);
+  font-size: 13px;
   background: #5948d9;
 }
 

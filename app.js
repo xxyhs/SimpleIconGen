@@ -13,6 +13,7 @@ const rotationNumber = document.querySelector("#rotation-number");
 const fileInput = document.querySelector("#svg-file");
 const fileStatus = document.querySelector("#file-status");
 const exportStatus = document.querySelector("#export-status");
+const donwloadFormatSelector = document.querySelector('#format-selector')
 
 let activeContent = "text";
 let importedPaths = [];
@@ -242,21 +243,94 @@ fileInput.addEventListener("change", () => {
 });
 
 document.querySelector("#download").addEventListener("click", () => {
-  canvas.toBlob((blob) => {
-    if (!blob) {
-      exportStatus.textContent = "Could not export the icon. Please try again.";
-      return;
-    }
+  if(donwloadFormatSelector.value === 'png') {
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        setExportStatusContext("Could not export the icon. Please try again.", 5000);
+        return;
+      }
 
-    const link = document.createElement("a");
-    const objectUrl = URL.createObjectURL(blob);
-    link.href = objectUrl;
-    link.download = "icon.png";
-    link.click();
-    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 0);
-    exportStatus.textContent = "PNG downloaded.";
-  }, "image/png");
+      const link = document.createElement("a");
+      const objectUrl = URL.createObjectURL(blob);
+      link.href = objectUrl;
+      link.download = "icon.png";
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 0);
+      setExportStatusContext("PNG downloaded.");
+    }, "image/png");
+  } else {
+    const sizes = [256, 128, 64, 48, 32, 24, 16];
+    const allSizeImages = sizes.map(size => {
+      return new Promise((resolve) => {
+        const temp = document.createElement('canvas');
+        temp.width = size;
+        temp.height = size;
+        const ctx = temp.getContext('2d');
+        ctx.drawImage(canvas, 0, 0, size, size);
+        temp.toBlob((blob) => {
+          blob.arrayBuffer().then(buffer => {
+            resolve(new Uint8Array(buffer))
+          })
+        }, 'image/png')
+      })
+    })
+    Promise.all(allSizeImages).then(images => {
+      const headerSize = 6 + sizes.length * 16;
+      const totalSize = headerSize +
+      images.reduce((sum, img) => sum + img.length, 0);
+      const buffer = new ArrayBuffer(totalSize);
+      const view = new DataView(buffer);
+      const bytes = new Uint8Array(buffer);
+      view.setUint16(0, 0, true);
+      view.setUint16(2, 1, true);
+      view.setUint16(4, sizes.length, true);
+      let offset = headerSize;
+      // ICONDIRENTRY + image data
+      for (let i = 0; i < sizes.length; i++) {
+        const size = sizes[i];
+        const image = images[i];
+        const entry = 6 + i * 16;
+
+        // Width / Height: 0 represents 256
+        view.setUint8(entry, size === 256 ? 0 : size);
+        view.setUint8(entry + 1, size === 256 ? 0 : size);
+
+        view.setUint8(entry + 2, 0);
+        view.setUint8(entry + 3, 0);
+
+        view.setUint16(entry + 4, 1, true);
+        view.setUint16(entry + 6, 32, true);
+
+        view.setUint32(entry + 8, image.length, true);
+        view.setUint32(entry + 12, offset, true);
+
+        bytes.set(image, offset);
+        offset += image.length;
+      }
+      const icoBlob = new Blob([buffer], {
+        type: 'image/x-icon'
+      });
+      const link = document.createElement("a");
+      const objectUrl = URL.createObjectURL(icoBlob);
+      link.href = objectUrl;
+      link.download = "favicon.ico";
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 0);
+      setExportStatusContext("ICO downloaded.");
+    }).catch(() => {
+      setExportStatusContext("ICO Format export failed. Please try again.", 5000)
+    })
+  }
 });
+
+function setExportStatusContext(content, ticks) {
+  exportStatus.textContent = content
+  if (ticks && ticks > 0) {
+    setTimeout(() => {
+      exportStatus.textContent = ''
+    }, ticks)
+  }
+}
 
 document.fonts?.ready.then(render);
 updateGradientControls();
