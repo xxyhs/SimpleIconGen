@@ -8,7 +8,7 @@ Generate app icons for developers who aren't familiar with image editing
 2. Choose the background and foreground colors.
 3. Use a conical gradient background with selectable start, middle, and end colors.
 4. Enter text or import an SVG file containing path elements as the main content. Adjust its zoom and rotation; the content stays centered.
-5. Download the canvas as a PNG.
+5. Download the canvas as a PNG/ICO.
 
 ## Run
 
